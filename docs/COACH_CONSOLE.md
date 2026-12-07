@@ -35,13 +35,14 @@ An EMR-style console for preop coaches:
 1. **SQL Editor → run `docs/SUPABASE_COACH_SETUP.sql`.** It is additive and idempotent.
    ⚠ **Never re-run `docs/SUPABASE_SETUP.sql` on production** — its teardown section drops `anon_plans` and all saved patient plans.
 2. **Authentication → Sign In / Up → Email:** enable the provider, and turn **off** "Allow new users to sign up". Do not add any auth triggers.
-3. **Authentication → URL Configuration:** add `https://coach.surgeryready.net` to Redirect URLs (future password-reset emails). Site URL can stay `surgeryready.net`.
+3. **Authentication → URL Configuration:** add `https://coach.surgeryready.net` **and** `https://coach.surgeryready.net/**` to Redirect URLs (the wildcard entry is what lets password-reset emails land on `/reset-password`). Site URL can stay `surgeryready.net`.
 
 ### Provision coaches (repeat per coach)
 
 1. **Authentication → Users → Add user** (email + password, check "Auto Confirm User").
 2. Run the provisioning SQL at the bottom of `SUPABASE_COACH_SETUP.sql` (creates the `coaches` row, teams, team membership). Set your own account to `role = 'admin'` — the future admin.surgeryready.net builds on this role.
 3. To revoke access: `update public.coaches set active = false where email = '…';` (never delete a coach row — encounters reference it).
+4. **Forgotten passwords:** coaches use **Forgot password?** on the sign-in page — Supabase emails a one-time link to `/reset-password`, where they set a new password (link expires in about an hour; Supabase's built-in mailer is rate-limited to a few emails per hour). An admin can also send the same recovery email from Authentication → Users → (user) → "Send password recovery".
 
 ### Vercel
 
