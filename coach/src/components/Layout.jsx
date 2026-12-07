@@ -19,8 +19,8 @@ export default function Layout() {
       <header style={{ background: SR.navy }}>
         <div
           style={{
-            maxWidth: 1100, margin: "0 auto", padding: "0 20px",
-            display: "flex", alignItems: "center", gap: 28, height: 58, flexWrap: "wrap",
+            maxWidth: 1100, margin: "0 auto", padding: "6px 20px",
+            display: "flex", alignItems: "center", gap: "4px 28px", minHeight: 58, flexWrap: "wrap",
           }}
         >
           <Link to="/" style={{ textDecoration: "none", fontSize: 17, fontWeight: 700, color: SR.white, whiteSpace: "nowrap" }}>
